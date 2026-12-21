@@ -1,0 +1,102 @@
+:root {
+    --sms-bg: #f4f6f9;
+    --sms-card-radius: 0.75rem;
+}
+
+body {
+    background-color: var(--sms-bg);
+    color: #212529;
+}
+
+.navbar-brand-icon {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.16);
+    font-weight: 700;
+}
+
+.stat-card {
+    border: 0;
+    border-radius: var(--sms-card-radius);
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 24, 40, 0.1);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6c757d;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.content-card {
+    border: 0;
+    border-radius: var(--sms-card-radius);
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+}
+
+.table > thead th {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #495057;
+    background-color: #f8f9fa;
+    white-space: nowrap;
+}
+
+.table > tbody td {
+    vertical-align: middle;
+}
+
+.student-name {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.student-email {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.badge-status {
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    padding: 0.35em 0.65em;
+}
+
+.detail-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #6c757d;
+    margin-bottom: 0.15rem;
+}
+
+.detail-value {
+    font-size: 0.95rem;
+    color: #212529;
+}
+
+.empty-state {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: #6c757d;
+}

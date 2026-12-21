@@ -3,8 +3,18 @@ package com.studentmgmt.student_management_system.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
+import java.time.Instant;
+import java.time.LocalDate;
+
 @Entity
-@Table(name = "students")
+@Table(
+        name = "students",
+        indexes = {
+                @Index(name = "idx_students_course", columnList = "course"),
+                @Index(name = "idx_students_status", columnList = "status"),
+                @Index(name = "idx_students_year_level", columnList = "year_level")
+        }
+)
 public class Student {
 
     @Id
@@ -37,8 +47,20 @@ public class Student {
     private String email;
 
     @Size(max = 25, message = "Contact number must not exceed 25 characters")
+    @Pattern(
+            regexp = "^$|^[0-9+\\-()\\s]{7,25}$",
+            message = "Contact number must contain 7 to 25 valid phone characters"
+    )
     @Column(name = "contact_number", length = 25)
     private String contactNumber;
+
+    @Past(message = "Date of birth must be in the past")
+    @Column(name = "date_of_birth")
+    private LocalDate dateOfBirth;
+
+    @Size(max = 255, message = "Address must not exceed 255 characters")
+    @Column(length = 255)
+    private String address;
 
     @NotBlank(message = "Course is required")
     @Size(max = 50, message = "Course must not exceed 50 characters")
@@ -46,10 +68,40 @@ public class Student {
     private String course;
 
     @Min(value = 1, message = "Year level must be at least 1")
+    @Max(value = 10, message = "Year level must not exceed 10")
     @Column(name = "year_level", nullable = false)
     private int yearLevel;
 
+    @NotNull(message = "Status is required")
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private StudentStatus status = StudentStatus.ACTIVE;
+
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private Instant createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private Instant updatedAt;
+
     public Student() {
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        Instant now = Instant.now();
+        this.createdAt = now;
+        this.updatedAt = now;
+        if (this.status == null) {
+            this.status = StudentStatus.ACTIVE;
+        }
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.updatedAt = Instant.now();
+        if (this.status == null) {
+            this.status = StudentStatus.ACTIVE;
+        }
     }
 
     public Long getId() {
@@ -108,6 +160,22 @@ public class Student {
         this.contactNumber = contactNumber;
     }
 
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
     public String getCourse() {
         return course;
     }
@@ -122,5 +190,29 @@ public class Student {
 
     public void setYearLevel(int yearLevel) {
         this.yearLevel = yearLevel;
+    }
+
+    public StudentStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(StudentStatus status) {
+        this.status = status;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public Instant getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(Instant updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

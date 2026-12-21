@@ -1,15 +1,28 @@
 package com.studentmgmt.student_management_system.repository;
 
 import com.studentmgmt.student_management_system.model.Student;
+import com.studentmgmt.student_management_system.model.StudentStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
 
-public interface StudentRepository extends JpaRepository<Student, Long> {
+import java.util.List;
 
-    boolean existsByStudentNumber(String studentNumber);
+public interface StudentRepository extends JpaRepository<Student, Long>, JpaSpecificationExecutor<Student> {
 
-    boolean existsByEmail(String email);
+    boolean existsByStudentNumberIgnoreCase(String studentNumber);
 
-    boolean existsByStudentNumberAndIdNot(String studentNumber, Long id);
+    boolean existsByEmailIgnoreCase(String email);
 
-    boolean existsByEmailAndIdNot(String email, Long id);
+    boolean existsByStudentNumberIgnoreCaseAndIdNot(String studentNumber, Long id);
+
+    boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);
+
+    long countByStatus(StudentStatus status);
+
+    @Query("SELECT DISTINCT s.course FROM Student s ORDER BY s.course ASC")
+    List<String> findDistinctCourses();
+
+    @Query("SELECT s.course, COUNT(s) FROM Student s GROUP BY s.course ORDER BY s.course ASC")
+    List<Object[]> countStudentsByCourse();
 }
